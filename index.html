@@ -1,1030 +1,782 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>أجهزة وجلسات الحساب — AtelierDemo</title>
-  <style>
-    :root {
-      --bg: #fdf4f1;
-      --surface: #ffffff;
-      --surface-soft: #fff9f6;
-      --ink: #472733;
-      --muted: #8a6472;
-      --accent: #c24e77;
-      --accent-dark: #a63d63;
-      --accent-soft: #fbe7ee;
-      --border: #f2d7df;
-      --danger: #b23a48;
-      --danger-soft: #fdecec;
-      --success-ink: #1e6b45;
-      --success-soft: #e7f4ec;
-      --warn-ink: #8a5a12;
-      --warn-soft: #fff3e0;
-      --radius: 18px;
-      --shadow: 0 10px 30px rgba(194, 78, 119, .10);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أجهزة وجلسات الحساب — AtelierDemo</title>
+<style>
+  :root{
+    --bg:#fdf4f1;
+    --surface:#ffffff;
+    --surface-soft:#fff9f6;
+    --ink:#472733;
+    --muted:#8a6472;
+    --accent:#c24e77;
+    --accent-dark:#a63d63;
+    --accent-soft:#fbe7ee;
+    --border:#f2d7df;
+    --danger:#b23a48;
+    --danger-soft:#fdecec;
+    --success-ink:#1e6b45;
+    --success-soft:#e7f4ec;
+    --warn-ink:#8a5a12;
+    --warn-soft:#fff3e0;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(194,78,119,.10);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic","Helvetica Neue",Arial,sans-serif;
+    background:linear-gradient(180deg,#fdf4f1 0%,#fbeef2 100%);
+    color:var(--ink);
+    min-height:100vh;
+    line-height:1.7;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:28px 18px 48px}
+  header.page-head{text-align:center;margin-bottom:22px}
+  header.page-head h1{margin:0 0 6px;font-size:1.9rem;color:var(--accent-dark)}
+  header.page-head p{margin:0;color:var(--muted);font-size:1rem}
+  .card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:22px;
+  }
+  .hidden{display:none !important}
 
-    * {
-      box-sizing: border-box
-    }
+  /* شريط إعدادات الاتصال */
+  .conn-bar .hint{color:var(--muted);font-size:.88rem;margin-top:6px}
 
-    html,
-    body {
-      margin: 0;
-      padding: 0
-    }
+  label.field-label{display:block;font-weight:700;margin-bottom:6px;text-align:start}
+  input[type="text"],input[type="email"],input[type="password"],input[type="url"]{
+    width:100%;
+    padding:11px 14px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    background:var(--surface-soft);
+    color:var(--ink);
+    font:inherit;
+    font-size:1rem;
+  }
+  input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  .ltr{direction:ltr;text-align:left;unicode-bidi:isolate}
+  bdi{unicode-bidi:isolate}
 
-    body {
-      font-family: "Segoe UI", Tahoma, "Noto Kufi Arabic", "Helvetica Neue", Arial, sans-serif;
-      background: linear-gradient(180deg, #fdf4f1 0%, #fbeef2 100%);
-      color: var(--ink);
-      min-height: 100vh;
-      line-height: 1.7;
-    }
+  /* فورم الدخول */
+  .login-card{max-width:480px;margin:0 auto}
+  .login-card h2{margin:0 0 4px;font-size:1.35rem;color:var(--accent-dark)}
+  .login-card .sub{margin:0 0 18px;color:var(--muted);font-size:.95rem}
+  .field{margin-bottom:16px}
 
-    .wrap {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 28px 18px 48px
-    }
+  /* الأزرار */
+  button{
+    font:inherit;
+    cursor:pointer;
+    border-radius:12px;
+    border:1px solid transparent;
+    padding:10px 20px;
+    font-weight:700;
+    transition:background .15s ease,border-color .15s ease,opacity .15s ease;
+  }
+  button:disabled{opacity:.55;cursor:not-allowed}
+  .btn-primary{background:var(--accent);color:#fff;width:100%}
+  .btn-primary:hover:not(:disabled){background:var(--accent-dark)}
+  .btn-ghost{background:var(--surface);border-color:var(--border);color:var(--accent-dark)}
+  .btn-ghost:hover:not(:disabled){background:var(--accent-soft)}
+  .btn-danger-ghost{background:var(--surface);border-color:#efc4c9;color:var(--danger)}
+  .btn-danger-ghost:hover:not(:disabled){background:var(--danger-soft)}
+  .btn-small{padding:7px 16px;font-size:.92rem}
 
-    header.page-head {
-      text-align: center;
-      margin-bottom: 22px
-    }
+  /* الرسائل */
+  .banner{
+    border-radius:12px;
+    padding:12px 16px;
+    margin-bottom:18px;
+    font-size:.97rem;
+    border:1px solid transparent;
+    white-space:pre-line;
+    word-break:break-word;
+  }
+  .banner-error{background:var(--danger-soft);color:#7c1d28;border-color:#f3c2c8}
+  .banner-success{background:var(--success-soft);color:var(--success-ink);border-color:#bfe3cf}
+  .banner-info{background:var(--accent-soft);color:var(--accent-dark);border-color:var(--border)}
 
-    header.page-head h1 {
-      margin: 0 0 6px;
-      font-size: 1.9rem;
-      color: var(--accent-dark)
-    }
+  /* شاشة الجلسات */
+  .sessions-head{
+    display:flex;flex-wrap:wrap;align-items:center;gap:12px;
+    margin-bottom:18px;
+  }
+  .sessions-head h2{margin:0;font-size:1.35rem;color:var(--accent-dark)}
+  .count-pill{
+    background:var(--accent-soft);color:var(--accent-dark);
+    border-radius:999px;padding:2px 14px;font-weight:700;font-size:.95rem;
+  }
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-inline-start:auto}
+  .sessions-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+    gap:16px;
+  }
+  .session-card{padding:20px;display:flex;flex-direction:column;gap:14px}
+  .session-card.is-current{border-color:var(--accent);box-shadow:0 10px 30px rgba(194,78,119,.18)}
+  .session-top{display:flex;align-items:center;gap:12px}
+  .device-icon{
+    flex:0 0 auto;width:48px;height:48px;border-radius:14px;
+    background:var(--accent-soft);color:var(--accent-dark);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .device-icon svg{width:26px;height:26px}
+  .session-title{font-weight:800;font-size:1.08rem;line-height:1.4;word-break:break-word}
+  .session-subtitle{color:var(--muted);font-size:.9rem;line-height:1.5}
+  .badge-current{
+    margin-inline-start:auto;flex:0 0 auto;
+    background:var(--accent);color:#fff;
+    border-radius:999px;padding:2px 12px;
+    font-size:.82rem;font-weight:700;
+  }
+  dl.details{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.95rem}
+  dl.details dt{color:var(--muted);font-weight:700;white-space:nowrap}
+  dl.details dd{margin:0;word-break:break-word}
+  .session-actions{margin-top:auto}
+  .session-actions button{width:100%}
+  .empty-state{text-align:center;color:var(--muted);padding:36px 16px;font-size:1.02rem}
+  .loading-state{text-align:center;color:var(--muted);padding:36px 16px;font-size:1.02rem}
 
-    header.page-head p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 1rem
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 22px;
-    }
-
-    .hidden {
-      display: none !important
-    }
-
-    /* شريط إعدادات الاتصال */
-    .conn-bar {
-      margin-bottom: 18px;
-      padding: 16px 20px
-    }
-
-    .conn-bar label {
-      display: block;
-      font-weight: 700;
-      margin-bottom: 8px
-    }
-
-    .conn-bar .hint {
-      color: var(--muted);
-      font-size: .88rem;
-      margin-top: 6px
-    }
-
-    label.field-label {
-      display: block;
-      font-weight: 700;
-      margin-bottom: 6px;
-      text-align: start
-    }
-
-    input[type="text"],
-    input[type="email"],
-    input[type="password"],
-    input[type="url"] {
-      width: 100%;
-      padding: 11px 14px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface-soft);
-      color: var(--ink);
-      font: inherit;
-      font-size: 1rem;
-    }
-
-    input:focus {
-      outline: 2px solid var(--accent);
-      outline-offset: 1px;
-      border-color: var(--accent)
-    }
-
-    .ltr {
-      direction: ltr;
-      text-align: left;
-      unicode-bidi: isolate
-    }
-
-    bdi {
-      unicode-bidi: isolate
-    }
-
-    /* فورم الدخول */
-    .login-card {
-      max-width: 480px;
-      margin: 0 auto
-    }
-
-    .login-card h2 {
-      margin: 0 0 4px;
-      font-size: 1.35rem;
-      color: var(--accent-dark)
-    }
-
-    .login-card .sub {
-      margin: 0 0 18px;
-      color: var(--muted);
-      font-size: .95rem
-    }
-
-    .field {
-      margin-bottom: 16px
-    }
-
-    .origin-note {
-      margin-top: 18px;
-      background: var(--warn-soft);
-      color: var(--warn-ink);
-      border: 1px solid #f3ddba;
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: .88rem;
-    }
-
-    /* الأزرار */
-    button {
-      font: inherit;
-      cursor: pointer;
-      border-radius: 12px;
-      border: 1px solid transparent;
-      padding: 10px 20px;
-      font-weight: 700;
-      transition: background .15s ease, border-color .15s ease, opacity .15s ease;
-    }
-
-    button:disabled {
-      opacity: .55;
-      cursor: not-allowed
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      width: 100%
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--accent-dark)
-    }
-
-    .btn-ghost {
-      background: var(--surface);
-      border-color: var(--border);
-      color: var(--accent-dark)
-    }
-
-    .btn-ghost:hover:not(:disabled) {
-      background: var(--accent-soft)
-    }
-
-    .btn-danger-ghost {
-      background: var(--surface);
-      border-color: #efc4c9;
-      color: var(--danger)
-    }
-
-    .btn-danger-ghost:hover:not(:disabled) {
-      background: var(--danger-soft)
-    }
-
-    .btn-small {
-      padding: 7px 16px;
-      font-size: .92rem
-    }
-
-    /* الرسائل */
-    .banner {
-      border-radius: 12px;
-      padding: 12px 16px;
-      margin-bottom: 18px;
-      font-size: .97rem;
-      border: 1px solid transparent;
-      white-space: pre-line;
-      word-break: break-word;
-    }
-
-    .banner-error {
-      background: var(--danger-soft);
-      color: #7c1d28;
-      border-color: #f3c2c8
-    }
-
-    .banner-success {
-      background: var(--success-soft);
-      color: var(--success-ink);
-      border-color: #bfe3cf
-    }
-
-    .banner-info {
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      border-color: var(--border)
-    }
-
-    /* شاشة الجلسات */
-    .sessions-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .sessions-head h2 {
-      margin: 0;
-      font-size: 1.35rem;
-      color: var(--accent-dark)
-    }
-
-    .count-pill {
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      border-radius: 999px;
-      padding: 2px 14px;
-      font-weight: 700;
-      font-size: .95rem;
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-inline-start: auto
-    }
-
-    .sessions-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 16px;
-    }
-
-    .session-card {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px
-    }
-
-    .session-card.is-current {
-      border-color: var(--accent);
-      box-shadow: 0 10px 30px rgba(194, 78, 119, .18)
-    }
-
-    .session-top {
-      display: flex;
-      align-items: center;
-      gap: 12px
-    }
-
-    .device-icon {
-      flex: 0 0 auto;
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .device-icon svg {
-      width: 26px;
-      height: 26px
-    }
-
-    .session-title {
-      font-weight: 800;
-      font-size: 1.08rem;
-      line-height: 1.4;
-      word-break: break-word
-    }
-
-    .session-subtitle {
-      color: var(--muted);
-      font-size: .9rem;
-      line-height: 1.5
-    }
-
-    .badge-current {
-      margin-inline-start: auto;
-      flex: 0 0 auto;
-      background: var(--accent);
-      color: #fff;
-      border-radius: 999px;
-      padding: 2px 12px;
-      font-size: .82rem;
-      font-weight: 700;
-    }
-
-    dl.details {
-      margin: 0;
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 6px 14px;
-      font-size: .95rem
-    }
-
-    dl.details dt {
-      color: var(--muted);
-      font-weight: 700;
-      white-space: nowrap
-    }
-
-    dl.details dd {
-      margin: 0;
-      word-break: break-word
-    }
-
-    .session-actions {
-      margin-top: auto
-    }
-
-    .session-actions button {
-      width: 100%
-    }
-
-    .empty-state {
-      text-align: center;
-      color: var(--muted);
-      padding: 36px 16px;
-      font-size: 1.02rem
-    }
-
-    .loading-state {
-      text-align: center;
-      color: var(--muted);
-      padding: 36px 16px;
-      font-size: 1.02rem
-    }
-
-    @media (max-width:560px) {
-      .wrap {
-        padding: 18px 12px 36px
-      }
-
-      header.page-head h1 {
-        font-size: 1.55rem
-      }
-
-      .card {
-        padding: 18px 16px
-      }
-
-      .sessions-grid {
-        grid-template-columns: 1fr
-      }
-
-      .toolbar {
-        margin-inline-start: 0;
-        width: 100%
-      }
-
-      .toolbar button {
-        flex: 1 1 auto
-      }
-
-      dl.details {
-        grid-template-columns: 1fr;
-        gap: 2px
-      }
-
-      dl.details dd {
-        margin-bottom: 8px
-      }
-    }
-  </style>
+  @media (max-width:560px){
+    .wrap{padding:18px 12px 36px}
+    header.page-head h1{font-size:1.55rem}
+    .card{padding:18px 16px}
+    .sessions-grid{grid-template-columns:1fr}
+    .toolbar{margin-inline-start:0;width:100%}
+    .toolbar button{flex:1 1 auto}
+    dl.details{grid-template-columns:1fr;gap:2px}
+    dl.details dd{margin-bottom:8px}
+  }
+</style>
 </head>
-
 <body>
-  <div class="wrap">
+<div class="wrap">
 
-    <header class="page-head">
-      <h1>أجهزة وجلسات الحساب</h1>
-      <p>تابع الأجهزة المسجّلة دخولها على حسابك، وسجّل خروج أي جهاز لا تعرفه.</p>
-    </header>
+  <header class="page-head">
+    <h1>أجهزة وجلسات الحساب</h1>
+    <p>تابع الأجهزة المسجّلة دخولها على حسابك، وسجّل خروج أي جهاز لا تعرفه.</p>
+  </header>
 
-    <!-- إعدادات الاتصال -->
-    <section class="card conn-bar" aria-label="إعدادات الاتصال">
-      <label for="apiBaseUrl">رابط الـ <bdi>API</bdi> الأساسي (<bdi>API Base URL</bdi>)</label>
-      <input type="url" id="apiBaseUrl" class="ltr" inputmode="url" autocomplete="off" spellcheck="false">
-      <div class="hint">يُحفظ هذا الرابط في متصفحك، ويُستخدم في كل طلبات تسجيل الدخول والجلسات.</div>
-    </section>
 
-    <!-- رسائل عامة -->
-    <div id="banner" class="banner hidden" role="alert" aria-live="polite"></div>
+  <!-- رسائل عامة -->
+  <div id="banner" class="banner hidden" role="alert" aria-live="polite"></div>
 
-    <!-- شاشة تسجيل الدخول -->
-    <section id="loginView" class="card login-card" aria-label="تسجيل الدخول">
-      <h2>تسجيل الدخول</h2>
-      <p class="sub">ادخل بيانات حسابك لعرض الأجهزة والجلسات النشطة.</p>
-      <form id="loginForm" novalidate>
-        <div class="field">
-          <label class="field-label" for="email">البريد الإلكتروني</label>
-          <input type="email" id="email" class="ltr" autocomplete="username" required>
-        </div>
-        <div class="field">
-          <label class="field-label" for="password">كلمة المرور</label>
-          <input type="password" id="password" class="ltr" autocomplete="current-password" required>
-        </div>
-        <button type="submit" id="loginBtn" class="btn-primary">تسجيل الدخول</button>
-      </form>
-      <div class="origin-note">
-        ملحوظة: افتح هذه الصفحة من خادم محلي مثل <bdi class="ltr">http://127.0.0.1:5500</bdi> (إضافة <bdi>Live
-          Server</bdi>)
-        أو من أي عنوان (<bdi>Origin</bdi>) مسموح به في إعدادات <bdi>CORS</bdi> على الخادم، ولا تفتحها مباشرة كملف (<bdi
-          class="ltr">file://</bdi>) حتى لا يرفض المتصفح الطلبات.
+  <!-- بوابة الاتصال: يُلصق الرابط كل مرة ولا يُحفظ ولا يظهر -->
+  <section id="gateView" class="card login-card" aria-label="الاتصال">
+    <h2>الاتصال</h2>
+    <p class="sub">الصق الرابط للمتابعة. لن يظهر ولن يُحفظ في الصفحة أو المتصفح.</p>
+    <form id="gateForm" novalidate>
+      <div class="field">
+        <label class="field-label" for="gateInput">الرابط</label>
+        <input type="password" id="gateInput" class="ltr" autocomplete="off" spellcheck="false" required>
       </div>
-    </section>
+      <button type="submit" class="btn-primary">متابعة</button>
+    </form>
+  </section>
 
-    <!-- شاشة الجلسات -->
-    <section id="sessionsView" class="hidden" aria-label="الجلسات النشطة">
-      <div class="sessions-head">
-        <h2>الجلسات النشطة</h2>
-        <span class="count-pill" id="sessionsCount">—</span>
-        <div class="toolbar">
-          <button type="button" id="refreshListBtn" class="btn-ghost btn-small">تحديث القائمة</button>
-          <button type="button" id="logoutOthersBtn" class="btn-danger-ghost btn-small">تسجيل خروج من كل الأجهزة
-            الأخرى</button>
-          <button type="button" id="logoutCurrentBtn" class="btn-danger-ghost btn-small">تسجيل خروج من الجهاز
-            الحالي</button>
-        </div>
+  <!-- شاشة تسجيل الدخول -->
+  <section id="loginView" class="card login-card hidden" aria-label="تسجيل الدخول">
+    <h2>تسجيل الدخول</h2>
+    <p class="sub">ادخل بيانات حسابك لعرض الأجهزة والجلسات النشطة.</p>
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label class="field-label" for="email">البريد الإلكتروني</label>
+        <input type="email" id="email" class="ltr" autocomplete="username" required>
       </div>
-      <div id="sessionsContainer"></div>
-    </section>
+      <div class="field">
+        <label class="field-label" for="password">كلمة المرور</label>
+        <input type="password" id="password" class="ltr" autocomplete="current-password" required>
+      </div>
+      <button type="submit" id="loginBtn" class="btn-primary">تسجيل الدخول</button>
+    </form>
+  </section>
 
-  </div>
+  <!-- شاشة الجلسات -->
+  <section id="sessionsView" class="hidden" aria-label="الجلسات النشطة">
+    <div class="sessions-head">
+      <h2>الجلسات النشطة</h2>
+      <span class="count-pill" id="sessionsCount">—</span>
+      <div class="toolbar">
+        <button type="button" id="refreshListBtn" class="btn-ghost btn-small">تحديث القائمة</button>
+        <button type="button" id="logoutOthersBtn" class="btn-danger-ghost btn-small">تسجيل خروج من كل الأجهزة الأخرى</button>
+        <button type="button" id="logoutCurrentBtn" class="btn-danger-ghost btn-small">تسجيل خروج من الجهاز الحالي</button>
+      </div>
+    </div>
+    <div id="sessionsContainer"></div>
+  </section>
 
-  <script>
-    "use strict";
+</div>
 
-    /* ===== الثوابت ومفاتيح التخزين ===== */
-    var DEFAULT_API_BASE_URL = "https://dressesdemo.runasp.net";
-    var LS_API_BASE_URL = "atelierApiBaseUrl";
-    var LS_DEVICE_ID = "atelierDeviceId";
-    var SS_JWT = "atelierJwt";
+<script>
+"use strict";
 
-    var NETWORK_ERROR_MESSAGE =
-      "تعذّر الوصول إلى الـ API أو رفض المتصفح الطلب.\n" +
-      "تأكد أن الخادم يعمل، وأن هذه الصفحة مفتوحة من http://127.0.0.1:5500 (Live Server) أو من عنوان (Origin) مسموح به في إعدادات CORS، وليس كملف مباشر (file://).";
+/* ===== الثوابت ومفاتيح التخزين ===== */
+var apiBaseUrl = null; /* يُلصق كل مرة، في الذاكرة فقط */
+var LS_DEVICE_ID = "atelierDeviceId";
+var SS_JWT = "atelierJwt";
 
-    /* ===== عناصر الصفحة ===== */
-    var apiBaseUrlInput = document.getElementById("apiBaseUrl");
-    var banner = document.getElementById("banner");
-    var loginView = document.getElementById("loginView");
-    var sessionsView = document.getElementById("sessionsView");
-    var loginForm = document.getElementById("loginForm");
-    var emailInput = document.getElementById("email");
-    var passwordInput = document.getElementById("password");
-    var loginBtn = document.getElementById("loginBtn");
-    var sessionsCount = document.getElementById("sessionsCount");
-    var sessionsContainer = document.getElementById("sessionsContainer");
-    var refreshListBtn = document.getElementById("refreshListBtn");
-    var logoutOthersBtn = document.getElementById("logoutOthersBtn");
-    var logoutCurrentBtn = document.getElementById("logoutCurrentBtn");
+var NETWORK_ERROR_MESSAGE =
+  "تعذّر الوصول إلى الخادم أو رفض المتصفح الطلب. تأكد أن الخادم يعمل وحاول مرة أخرى.";
 
-    /* ===== حالة الصفحة ===== */
-    var jwt = sessionStorage.getItem(SS_JWT) || null;
-    var currentSessions = [];
-    var busy = false; /* منع الضغط المزدوج على العمليات المتداخلة */
+/* ===== عناصر الصفحة ===== */
+var banner = document.getElementById("banner");
+var gateView = document.getElementById("gateView");
+var gateForm = document.getElementById("gateForm");
+var gateInput = document.getElementById("gateInput");
+var loginView = document.getElementById("loginView");
+var sessionsView = document.getElementById("sessionsView");
+var loginForm = document.getElementById("loginForm");
+var emailInput = document.getElementById("email");
+var passwordInput = document.getElementById("password");
+var loginBtn = document.getElementById("loginBtn");
+var sessionsCount = document.getElementById("sessionsCount");
+var sessionsContainer = document.getElementById("sessionsContainer");
+var refreshListBtn = document.getElementById("refreshListBtn");
+var logoutOthersBtn = document.getElementById("logoutOthersBtn");
+var logoutCurrentBtn = document.getElementById("logoutCurrentBtn");
 
-    /* ===== أدوات مساعدة ===== */
-    function getApiBaseUrl() {
-      var value = (apiBaseUrlInput.value || "").trim();
-      if (!value) value = DEFAULT_API_BASE_URL;
-      return value.replace(/\/+$/, "");
-    }
+/* ===== حالة الصفحة ===== */
+var jwt = sessionStorage.getItem(SS_JWT) || null;
+var currentSessions = [];
+var busy = false; /* منع الضغط المزدوج على العمليات المتداخلة */
 
-    function saveApiBaseUrl() {
-      try {localStorage.setItem(LS_API_BASE_URL, getApiBaseUrl());} catch (e) { /* تجاهل */}
-    }
+/* ===== أدوات مساعدة ===== */
+function getApiBaseUrl() {
+  return apiBaseUrl;
+}
 
-    function getDeviceId() {
-      var id = null;
-      try {id = localStorage.getItem(LS_DEVICE_ID);} catch (e) { /* تجاهل */}
-      if (!id) {
-        if (window.crypto && typeof crypto.randomUUID === "function") {
-          id = crypto.randomUUID();
-        } else {
-          id = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
-            var r = Math.random() * 16 | 0;
-            var v = c === "x" ? r : (r & 0x3 | 0x8);
-            return v.toString(16);
-          });
-        }
-        try {localStorage.setItem(LS_DEVICE_ID, id);} catch (e) { /* تجاهل */}
-      }
-      return id;
-    }
+function onGateSubmit(event) {
+  event.preventDefault();
+  var raw = (gateInput.value || "").trim();
+  gateInput.value = "";
+  var parsed;
+  try {
+    parsed = new URL(raw);
+  } catch (e) {
+    showBanner("الرابط غير صحيح، الصقه مرة أخرى.", "error");
+    return;
+  }
+  if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+    showBanner("الرابط غير صحيح، الصقه مرة أخرى.", "error");
+    return;
+  }
+  var path = parsed.pathname.replace(/\/+$/, "");
+  if (path.toLowerCase().indexOf("/swagger") !== -1) {
+    path = path.substring(0, path.toLowerCase().indexOf("/swagger"));
+  }
+  apiBaseUrl = parsed.origin + path;
+  hideBanner();
+  if (jwt) {
+    goToSessions();
+    loadSessions();
+  } else {
+    goToLogin();
+  }
+}
 
-    function getDeviceName() {
-      /* قيمة ASCII فقط لأنها تُرسل في هيدر HTTP */
-      var ua = navigator.userAgent || "";
-      var browser = "Web Browser";
-      if (/Edg\//.test(ua)) browser = "Edge";
-      else if (/OPR\//.test(ua)) browser = "Opera";
-      else if (/Chrome\//.test(ua)) browser = "Chrome";
-      else if (/Firefox\//.test(ua)) browser = "Firefox";
-      else if (/Safari\//.test(ua)) browser = "Safari";
-
-      var os = "";
-      if (/Windows/.test(ua)) os = "Windows";
-      else if (/Android/.test(ua)) os = "Android";
-      else if (/iPhone|iPad|iPod/.test(ua)) os = "iOS";
-      else if (/Mac OS X|Macintosh/.test(ua)) os = "macOS";
-      else if (/Linux/.test(ua)) os = "Linux";
-
-      return os ? browser + " on " + os : browser;
-    }
-
-    function deviceHeaders() {
-      return {
-        "X-Device-Id": getDeviceId(),
-        "X-Platform": "Web",
-        "X-Device-Name": getDeviceName()
-      };
-    }
-
-    function showBanner(message, type) {
-      banner.textContent = message;
-      banner.className = "banner banner-" + (type || "info");
-    }
-
-    function hideBanner() {
-      banner.className = "banner hidden";
-      banner.textContent = "";
-    }
-
-    function setButtonLoading(btn, loading, loadingText) {
-      if (loading) {
-        if (!btn.dataset.originalText) btn.dataset.originalText = btn.textContent;
-        btn.disabled = true;
-        if (loadingText) btn.textContent = loadingText;
-      } else {
-        btn.disabled = false;
-        if (btn.dataset.originalText) btn.textContent = btn.dataset.originalText;
-      }
-    }
-
-    function formatDate(iso) {
-      if (!iso) return "غير معروف";
-      var d = new Date(iso);
-      if (isNaN(d.getTime())) return "غير معروف";
-      try {
-        return new Intl.DateTimeFormat("ar-EG", {
-          year: "numeric", month: "long", day: "numeric",
-          hour: "numeric", minute: "2-digit"
-        }).format(d);
-      } catch (e) {
-        return d.toLocaleString();
-      }
-    }
-
-    function formatCount(n) {
-      try {return n.toLocaleString("ar-EG");} catch (e) {return String(n);}
-    }
-
-    function deviceTypeLabel(type) {
-      if (!type) return "غير معروف";
-      var t = String(type).toLowerCase();
-      if (t === "mobile") return "موبايل";
-      if (t === "tablet") return "تابلت";
-      if (t === "desktop") return "كمبيوتر";
-      return String(type);
-    }
-
-    function valueOrUnknown(v) {
-      return (v === null || v === undefined || v === "") ? "غير معروف" : String(v);
-    }
-
-    /* ===== طبقة الاتصال بالـ API ===== */
-    /* يرمي خطأ شبكة (TypeError من fetch) كما هو ليعالجه المستدعي */
-    function rawFetch(path, options) {
-      options = options || {};
-      var headers = deviceHeaders();
-      if (options.jsonBody !== undefined) headers["Content-Type"] = "application/json";
-      if (options.withAuth && jwt) headers["Authorization"] = "Bearer " + jwt;
-
-      var init = {
-        method: options.method || "GET",
-        headers: headers,
-        credentials: "include"
-      };
-      if (options.jsonBody !== undefined) init.body = JSON.stringify(options.jsonBody);
-      return fetch(getApiBaseUrl() + path, init);
-    }
-
-    function readJsonSafe(response) {
-      return response.text().then(function (text) {
-        if (!text) return null;
-        try {return JSON.parse(text);} catch (e) {return null;}
+function getDeviceId() {
+  var id = null;
+  try { id = localStorage.getItem(LS_DEVICE_ID); } catch (e) { /* تجاهل */ }
+  if (!id) {
+    if (window.crypto && typeof crypto.randomUUID === "function") {
+      id = crypto.randomUUID();
+    } else {
+      id = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+        var r = Math.random() * 16 | 0;
+        var v = c === "x" ? r : (r & 0x3 | 0x8);
+        return v.toString(16);
       });
     }
+    try { localStorage.setItem(LS_DEVICE_ID, id); } catch (e) { /* تجاهل */ }
+  }
+  return id;
+}
 
-    function clearJwt() {
-      jwt = null;
-      try {sessionStorage.removeItem(SS_JWT);} catch (e) { /* تجاهل */}
-    }
+function getDeviceName() {
+  /* قيمة ASCII فقط لأنها تُرسل في هيدر HTTP */
+  var ua = navigator.userAgent || "";
+  var browser = "Web Browser";
+  if (/Edg\//.test(ua)) browser = "Edge";
+  else if (/OPR\//.test(ua)) browser = "Opera";
+  else if (/Chrome\//.test(ua)) browser = "Chrome";
+  else if (/Firefox\//.test(ua)) browser = "Firefox";
+  else if (/Safari\//.test(ua)) browser = "Safari";
 
-    function setJwt(token) {
-      jwt = token;
-      try {sessionStorage.setItem(SS_JWT, token);} catch (e) { /* تجاهل */}
-    }
+  var os = "";
+  if (/Windows/.test(ua)) os = "Windows";
+  else if (/Android/.test(ua)) os = "Android";
+  else if (/iPhone|iPad|iPod/.test(ua)) os = "iOS";
+  else if (/Mac OS X|Macintosh/.test(ua)) os = "macOS";
+  else if (/Linux/.test(ua)) os = "Linux";
 
-    function goToLogin(message, type) {
-      clearJwt();
-      currentSessions = [];
-      sessionsView.classList.add("hidden");
-      loginView.classList.remove("hidden");
-      if (message) showBanner(message, type || "info");
-    }
+  return os ? browser + " on " + os : browser;
+}
 
-    function goToSessions() {
-      loginView.classList.add("hidden");
-      sessionsView.classList.remove("hidden");
-    }
+function deviceHeaders() {
+  return {
+    "X-Device-Id": getDeviceId(),
+    "X-Platform": "Web",
+    "X-Device-Name": getDeviceName()
+  };
+}
 
-    /* تجديد التوكن بالكوكي مرة واحدة؛ يرجع true عند النجاح */
-    function tryRefreshToken() {
-      return rawFetch("/api/Auth/refreshToken", {method: "POST"})
-        .then(function (response) {
-          if (!response.ok) return false;
-          return readJsonSafe(response).then(function (body) {
-            if (body && body.isAuthenticated && body.jwtToken) {
-              setJwt(body.jwtToken);
-              return true;
-            }
-            return false;
-          });
-        })
-        .catch(function () {return false;});
-    }
+function showBanner(message, type) {
+  banner.textContent = message;
+  banner.className = "banner banner-" + (type || "info");
+}
 
-    /*
-     * طلب محمي: عند 401 يحاول التجديد مرة واحدة ثم يعيد الطلب الأصلي مرة واحدة.
-     * يرجع { response, body } أو يرمي خطأ شبكة، أو يرمي { sessionExpired: true }
-     * بعد إرجاع المستخدم لشاشة الدخول برسالة انتهاء الجلسة.
-     */
-    function protectedFetch(path, method) {
-      return rawFetch(path, {method: method, withAuth: true}).then(function (response) {
-        if (response.status !== 401) {
-          return readJsonSafe(response).then(function (body) {
-            return {response: response, body: body};
-          });
+function hideBanner() {
+  banner.className = "banner hidden";
+  banner.textContent = "";
+}
+
+function setButtonLoading(btn, loading, loadingText) {
+  if (loading) {
+    if (!btn.dataset.originalText) btn.dataset.originalText = btn.textContent;
+    btn.disabled = true;
+    if (loadingText) btn.textContent = loadingText;
+  } else {
+    btn.disabled = false;
+    if (btn.dataset.originalText) btn.textContent = btn.dataset.originalText;
+  }
+}
+
+function formatDate(iso) {
+  if (!iso) return "غير معروف";
+  var d = new Date(iso);
+  if (isNaN(d.getTime())) return "غير معروف";
+  try {
+    return new Intl.DateTimeFormat("ar-EG", {
+      year: "numeric", month: "long", day: "numeric",
+      hour: "numeric", minute: "2-digit"
+    }).format(d);
+  } catch (e) {
+    return d.toLocaleString();
+  }
+}
+
+function formatCount(n) {
+  try { return n.toLocaleString("ar-EG"); } catch (e) { return String(n); }
+}
+
+function deviceTypeLabel(type) {
+  if (!type) return "غير معروف";
+  var t = String(type).toLowerCase();
+  if (t === "mobile") return "موبايل";
+  if (t === "tablet") return "تابلت";
+  if (t === "desktop") return "كمبيوتر";
+  return String(type);
+}
+
+function valueOrUnknown(v) {
+  return (v === null || v === undefined || v === "") ? "غير معروف" : String(v);
+}
+
+/* ===== طبقة الاتصال بالـ API ===== */
+/* يرمي خطأ شبكة (TypeError من fetch) كما هو ليعالجه المستدعي */
+function rawFetch(path, options) {
+  options = options || {};
+  var headers = deviceHeaders();
+  if (options.jsonBody !== undefined) headers["Content-Type"] = "application/json";
+  if (options.withAuth && jwt) headers["Authorization"] = "Bearer " + jwt;
+
+  var init = {
+    method: options.method || "GET",
+    headers: headers,
+    credentials: "include"
+  };
+  if (options.jsonBody !== undefined) init.body = JSON.stringify(options.jsonBody);
+  return fetch(getApiBaseUrl() + path, init);
+}
+
+function readJsonSafe(response) {
+  return response.text().then(function (text) {
+    if (!text) return null;
+    try { return JSON.parse(text); } catch (e) { return null; }
+  });
+}
+
+function clearJwt() {
+  jwt = null;
+  try { sessionStorage.removeItem(SS_JWT); } catch (e) { /* تجاهل */ }
+}
+
+function setJwt(token) {
+  jwt = token;
+  try { sessionStorage.setItem(SS_JWT, token); } catch (e) { /* تجاهل */ }
+}
+
+function goToLogin(message, type) {
+  clearJwt();
+  currentSessions = [];
+  gateView.classList.add("hidden");
+  sessionsView.classList.add("hidden");
+  loginView.classList.remove("hidden");
+  if (message) showBanner(message, type || "info");
+}
+
+function goToSessions() {
+  gateView.classList.add("hidden");
+  loginView.classList.add("hidden");
+  sessionsView.classList.remove("hidden");
+}
+
+/* تجديد التوكن بالكوكي مرة واحدة؛ يرجع true عند النجاح */
+function tryRefreshToken() {
+  return rawFetch("/api/Auth/refreshToken", { method: "POST" })
+    .then(function (response) {
+      if (!response.ok) return false;
+      return readJsonSafe(response).then(function (body) {
+        if (body && body.isAuthenticated && body.jwtToken) {
+          setJwt(body.jwtToken);
+          return true;
         }
-        return tryRefreshToken().then(function (refreshed) {
-          if (!refreshed) {
-            goToLogin("انتهت جلستك، سجّل الدخول من جديد للمتابعة.", "error");
-            throw {sessionExpired: true};
-          }
-          return rawFetch(path, {method: method, withAuth: true}).then(function (retryResponse) {
-            if (retryResponse.status === 401) {
-              goToLogin("انتهت جلستك، سجّل الدخول من جديد للمتابعة.", "error");
-              throw {sessionExpired: true};
-            }
-            return readJsonSafe(retryResponse).then(function (body) {
-              return {response: retryResponse, body: body};
-            });
-          });
+        return false;
+      });
+    })
+    .catch(function () { return false; });
+}
+
+/*
+ * طلب محمي: عند 401 يحاول التجديد مرة واحدة ثم يعيد الطلب الأصلي مرة واحدة.
+ * يرجع { response, body } أو يرمي خطأ شبكة، أو يرمي { sessionExpired: true }
+ * بعد إرجاع المستخدم لشاشة الدخول برسالة انتهاء الجلسة.
+ */
+function protectedFetch(path, method) {
+  return rawFetch(path, { method: method, withAuth: true }).then(function (response) {
+    if (response.status !== 401) {
+      return readJsonSafe(response).then(function (body) {
+        return { response: response, body: body };
+      });
+    }
+    return tryRefreshToken().then(function (refreshed) {
+      if (!refreshed) {
+        goToLogin("انتهت جلستك، سجّل الدخول من جديد للمتابعة.", "error");
+        throw { sessionExpired: true };
+      }
+      return rawFetch(path, { method: method, withAuth: true }).then(function (retryResponse) {
+        if (retryResponse.status === 401) {
+          goToLogin("انتهت جلستك، سجّل الدخول من جديد للمتابعة.", "error");
+          throw { sessionExpired: true };
+        }
+        return readJsonSafe(retryResponse).then(function (body) {
+          return { response: retryResponse, body: body };
         });
       });
-    }
+    });
+  });
+}
 
-    function isNetworkError(err) {
-      return err instanceof TypeError;
-    }
+function isNetworkError(err) {
+  return err instanceof TypeError;
+}
 
-    function handleRequestError(err) {
-      if (err && err.sessionExpired) return; /* الرسالة ظهرت بالفعل */
-      if (isNetworkError(err)) {
-        showBanner(NETWORK_ERROR_MESSAGE, "error");
+function handleRequestError(err) {
+  if (err && err.sessionExpired) return; /* الرسالة ظهرت بالفعل */
+  if (isNetworkError(err)) {
+    showBanner(NETWORK_ERROR_MESSAGE, "error");
+  } else {
+    showBanner("حدث خطأ غير متوقع، حاول مرة أخرى.", "error");
+  }
+}
+
+/* ===== عرض الجلسات (textContent فقط — حماية من XSS) ===== */
+function deviceIconSvg(type) {
+  var t = type ? String(type).toLowerCase() : "";
+  var paths;
+  if (t === "mobile") {
+    paths = '<rect x="7" y="2" width="10" height="20" rx="2.5"/><line x1="10.5" y1="18.5" x2="13.5" y2="18.5"/>';
+  } else if (t === "tablet") {
+    paths = '<rect x="4" y="2" width="16" height="20" rx="2.5"/><line x1="10.5" y1="18.5" x2="13.5" y2="18.5"/>';
+  } else {
+    paths = '<rect x="2.5" y="4" width="19" height="13" rx="2"/><line x1="8.5" y1="21" x2="15.5" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>';
+  }
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + "</svg>";
+}
+
+function addDetailRow(dl, label, value, ltr) {
+  var dt = document.createElement("dt");
+  dt.textContent = label;
+  var dd = document.createElement("dd");
+  if (ltr) {
+    var bdi = document.createElement("bdi");
+    bdi.className = "ltr";
+    bdi.textContent = value;
+    dd.appendChild(bdi);
+  } else {
+    dd.textContent = value;
+  }
+  dl.appendChild(dt);
+  dl.appendChild(dd);
+}
+
+function renderSessions(sessions) {
+  currentSessions = sessions;
+  sessionsContainer.textContent = "";
+  sessionsCount.textContent = formatCount(sessions.length) +
+    (sessions.length === 1 ? " جلسة نشطة" : " جلسات نشطة");
+
+  var othersCount = sessions.filter(function (s) { return !s.isCurrent; }).length;
+  logoutOthersBtn.disabled = othersCount === 0;
+
+  if (sessions.length === 0) {
+    var empty = document.createElement("div");
+    empty.className = "card empty-state";
+    empty.textContent = "لا توجد جلسات نشطة حاليًا.";
+    sessionsContainer.appendChild(empty);
+    return;
+  }
+
+  var grid = document.createElement("div");
+  grid.className = "sessions-grid";
+
+  sessions.forEach(function (session) {
+    var card = document.createElement("article");
+    card.className = "card session-card" + (session.isCurrent ? " is-current" : "");
+
+    var top = document.createElement("div");
+    top.className = "session-top";
+
+    var icon = document.createElement("div");
+    icon.className = "device-icon";
+    icon.innerHTML = deviceIconSvg(session.deviceType); /* أيقونة ثابتة من الكود، بلا بيانات من الـ API */
+    top.appendChild(icon);
+
+    var titleBox = document.createElement("div");
+    var title = document.createElement("div");
+    title.className = "session-title";
+    var titleBdi = document.createElement("bdi");
+    titleBdi.textContent = valueOrUnknown(session.deviceName);
+    title.appendChild(titleBdi);
+    var subtitle = document.createElement("div");
+    subtitle.className = "session-subtitle";
+    subtitle.textContent = deviceTypeLabel(session.deviceType);
+    titleBox.appendChild(title);
+    titleBox.appendChild(subtitle);
+    top.appendChild(titleBox);
+
+    if (session.isCurrent) {
+      var badge = document.createElement("span");
+      badge.className = "badge-current";
+      badge.textContent = "الجهاز الحالي";
+      top.appendChild(badge);
+    }
+    card.appendChild(top);
+
+    var dl = document.createElement("dl");
+    dl.className = "details";
+    addDetailRow(dl, "نوع الجهاز", deviceTypeLabel(session.deviceType), false);
+    addDetailRow(dl, "المتصفح", valueOrUnknown(session.browser), true);
+    addDetailRow(dl, "نظام التشغيل", valueOrUnknown(session.operatingSystem), true);
+    addDetailRow(dl, "المنصة", valueOrUnknown(session.platform), true);
+    addDetailRow(dl, "اسم الجهاز", valueOrUnknown(session.deviceName), true);
+    addDetailRow(dl, "عنوان IP", valueOrUnknown(session.ipAddress), true);
+    addDetailRow(dl, "وقت تسجيل الدخول", formatDate(session.createdOn), false);
+    addDetailRow(dl, "آخر نشاط", formatDate(session.lastUsedOn), false);
+    addDetailRow(dl, "تنتهي الجلسة في", formatDate(session.expiresOn), false);
+    card.appendChild(dl);
+
+    var actions = document.createElement("div");
+    actions.className = "session-actions";
+    var logoutBtn = document.createElement("button");
+    logoutBtn.type = "button";
+    logoutBtn.className = "btn-danger-ghost btn-small";
+    logoutBtn.textContent = "تسجيل خروج";
+    logoutBtn.addEventListener("click", function () {
+      onLogoutSession(session, logoutBtn);
+    });
+    actions.appendChild(logoutBtn);
+    card.appendChild(actions);
+
+    grid.appendChild(card);
+  });
+
+  sessionsContainer.appendChild(grid);
+}
+
+function renderLoading() {
+  sessionsContainer.textContent = "";
+  var loading = document.createElement("div");
+  loading.className = "card loading-state";
+  loading.textContent = "جارٍ تحميل الجلسات…";
+  sessionsContainer.appendChild(loading);
+}
+
+/* ===== العمليات ===== */
+function loadSessions() {
+  renderLoading();
+  return protectedFetch("/api/Auth/sessions", "GET")
+    .then(function (result) {
+      if (result.response.ok && result.body && result.body.status && Array.isArray(result.body.data)) {
+        renderSessions(result.body.data);
       } else {
-        showBanner("حدث خطأ غير متوقع، حاول مرة أخرى.", "error");
+        var msg = (result.body && (result.body.message || result.body.error)) ||
+          "تعذّر تحميل قائمة الجلسات، حاول مرة أخرى.";
+        showBanner(msg, "error");
+        renderSessions(currentSessions);
       }
-    }
+    })
+    .catch(function (err) {
+      handleRequestError(err);
+      if (!(err && err.sessionExpired)) renderSessions(currentSessions);
+    });
+}
 
-    /* ===== عرض الجلسات (textContent فقط — حماية من XSS) ===== */
-    function deviceIconSvg(type) {
-      var t = type ? String(type).toLowerCase() : "";
-      var paths;
-      if (t === "mobile") {
-        paths = '<rect x="7" y="2" width="10" height="20" rx="2.5"/><line x1="10.5" y1="18.5" x2="13.5" y2="18.5"/>';
-      } else if (t === "tablet") {
-        paths = '<rect x="4" y="2" width="16" height="20" rx="2.5"/><line x1="10.5" y1="18.5" x2="13.5" y2="18.5"/>';
-      } else {
-        paths = '<rect x="2.5" y="4" width="19" height="13" rx="2"/><line x1="8.5" y1="21" x2="15.5" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>';
-      }
-      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + "</svg>";
-    }
+function onLogoutSession(session, btn) {
+  if (busy) return;
+  var name = valueOrUnknown(session.deviceName);
+  var question = session.isCurrent
+    ? "هذا هو جهازك الحالي. هل تريد تسجيل خروجه والعودة لشاشة تسجيل الدخول؟"
+    : "هل تريد تسجيل خروج جهاز «" + name + "»؟ سيحتاج لتسجيل الدخول من جديد.";
+  if (!window.confirm(question)) return;
 
-    function addDetailRow(dl, label, value, ltr) {
-      var dt = document.createElement("dt");
-      dt.textContent = label;
-      var dd = document.createElement("dd");
-      if (ltr) {
-        var bdi = document.createElement("bdi");
-        bdi.className = "ltr";
-        bdi.textContent = value;
-        dd.appendChild(bdi);
-      } else {
-        dd.textContent = value;
-      }
-      dl.appendChild(dt);
-      dl.appendChild(dd);
-    }
-
-    function renderSessions(sessions) {
-      currentSessions = sessions;
-      sessionsContainer.textContent = "";
-      sessionsCount.textContent = formatCount(sessions.length) +
-        (sessions.length === 1 ? " جلسة نشطة" : " جلسات نشطة");
-
-      var othersCount = sessions.filter(function (s) {return !s.isCurrent;}).length;
-      logoutOthersBtn.disabled = othersCount === 0;
-
-      if (sessions.length === 0) {
-        var empty = document.createElement("div");
-        empty.className = "card empty-state";
-        empty.textContent = "لا توجد جلسات نشطة حاليًا.";
-        sessionsContainer.appendChild(empty);
-        return;
-      }
-
-      var grid = document.createElement("div");
-      grid.className = "sessions-grid";
-
-      sessions.forEach(function (session) {
-        var card = document.createElement("article");
-        card.className = "card session-card" + (session.isCurrent ? " is-current" : "");
-
-        var top = document.createElement("div");
-        top.className = "session-top";
-
-        var icon = document.createElement("div");
-        icon.className = "device-icon";
-        icon.innerHTML = deviceIconSvg(session.deviceType); /* أيقونة ثابتة من الكود، بلا بيانات من الـ API */
-        top.appendChild(icon);
-
-        var titleBox = document.createElement("div");
-        var title = document.createElement("div");
-        title.className = "session-title";
-        var titleBdi = document.createElement("bdi");
-        titleBdi.textContent = valueOrUnknown(session.deviceName);
-        title.appendChild(titleBdi);
-        var subtitle = document.createElement("div");
-        subtitle.className = "session-subtitle";
-        subtitle.textContent = deviceTypeLabel(session.deviceType);
-        titleBox.appendChild(title);
-        titleBox.appendChild(subtitle);
-        top.appendChild(titleBox);
-
+  busy = true;
+  setButtonLoading(btn, true, "جارٍ تسجيل الخروج…");
+  protectedFetch("/api/Auth/sessions/" + encodeURIComponent(session.sessionId), "DELETE")
+    .then(function (result) {
+      if (result.response.ok && result.body && result.body.status) {
         if (session.isCurrent) {
-          var badge = document.createElement("span");
-          badge.className = "badge-current";
-          badge.textContent = "الجهاز الحالي";
-          top.appendChild(badge);
+          goToLogin("تم تسجيل خروج هذا الجهاز بنجاح.", "success");
+        } else {
+          showBanner("تم تسجيل خروج الجهاز بنجاح.", "success");
+          return loadSessions();
         }
-        card.appendChild(top);
-
-        var dl = document.createElement("dl");
-        dl.className = "details";
-        addDetailRow(dl, "نوع الجهاز", deviceTypeLabel(session.deviceType), false);
-        addDetailRow(dl, "المتصفح", valueOrUnknown(session.browser), true);
-        addDetailRow(dl, "نظام التشغيل", valueOrUnknown(session.operatingSystem), true);
-        addDetailRow(dl, "المنصة", valueOrUnknown(session.platform), true);
-        addDetailRow(dl, "اسم الجهاز", valueOrUnknown(session.deviceName), true);
-        addDetailRow(dl, "عنوان IP", valueOrUnknown(session.ipAddress), true);
-        addDetailRow(dl, "وقت تسجيل الدخول", formatDate(session.createdOn), false);
-        addDetailRow(dl, "آخر نشاط", formatDate(session.lastUsedOn), false);
-        addDetailRow(dl, "تنتهي الجلسة في", formatDate(session.expiresOn), false);
-        card.appendChild(dl);
-
-        var actions = document.createElement("div");
-        actions.className = "session-actions";
-        var logoutBtn = document.createElement("button");
-        logoutBtn.type = "button";
-        logoutBtn.className = "btn-danger-ghost btn-small";
-        logoutBtn.textContent = "تسجيل خروج";
-        logoutBtn.addEventListener("click", function () {
-          onLogoutSession(session, logoutBtn);
-        });
-        actions.appendChild(logoutBtn);
-        card.appendChild(actions);
-
-        grid.appendChild(card);
-      });
-
-      sessionsContainer.appendChild(grid);
-    }
-
-    function renderLoading() {
-      sessionsContainer.textContent = "";
-      var loading = document.createElement("div");
-      loading.className = "card loading-state";
-      loading.textContent = "جارٍ تحميل الجلسات…";
-      sessionsContainer.appendChild(loading);
-    }
-
-    /* ===== العمليات ===== */
-    function loadSessions() {
-      renderLoading();
-      return protectedFetch("/api/Auth/sessions", "GET")
-        .then(function (result) {
-          if (result.response.ok && result.body && result.body.status && Array.isArray(result.body.data)) {
-            renderSessions(result.body.data);
-          } else {
-            var msg = (result.body && (result.body.message || result.body.error)) ||
-              "تعذّر تحميل قائمة الجلسات، حاول مرة أخرى.";
-            showBanner(msg, "error");
-            renderSessions(currentSessions);
-          }
-        })
-        .catch(function (err) {
-          handleRequestError(err);
-          if (!(err && err.sessionExpired)) renderSessions(currentSessions);
-        });
-    }
-
-    function onLogoutSession(session, btn) {
-      if (busy) return;
-      var name = valueOrUnknown(session.deviceName);
-      var question = session.isCurrent
-        ? "هذا هو جهازك الحالي. هل تريد تسجيل خروجه والعودة لشاشة تسجيل الدخول؟"
-        : "هل تريد تسجيل خروج جهاز «" + name + "»؟ سيحتاج لتسجيل الدخول من جديد.";
-      if (!window.confirm(question)) return;
-
-      busy = true;
-      setButtonLoading(btn, true, "جارٍ تسجيل الخروج…");
-      protectedFetch("/api/Auth/sessions/" + encodeURIComponent(session.sessionId), "DELETE")
-        .then(function (result) {
-          if (result.response.ok && result.body && result.body.status) {
-            if (session.isCurrent) {
-              goToLogin("تم تسجيل خروج هذا الجهاز بنجاح.", "success");
-            } else {
-              showBanner("تم تسجيل خروج الجهاز بنجاح.", "success");
-              return loadSessions();
-            }
-          } else if (result.response.status === 404) {
-            showBanner("هذه الجلسة غير موجودة أو انتهت بالفعل، تم تحديث القائمة.", "info");
-            return loadSessions();
-          } else {
-            var msg = (result.body && (result.body.message || result.body.error)) ||
-              "تعذّر تسجيل خروج الجهاز، حاول مرة أخرى.";
-            showBanner(msg, "error");
-          }
-        })
-        .catch(handleRequestError)
-        .then(function () {
-          busy = false;
-          setButtonLoading(btn, false);
-        });
-    }
-
-    function onLogoutOthers() {
-      if (busy) return;
-      if (!window.confirm("هل تريد تسجيل الخروج من كل الأجهزة الأخرى؟ ستبقى مسجلًا على هذا الجهاز فقط.")) return;
-
-      busy = true;
-      setButtonLoading(logoutOthersBtn, true, "جارٍ تسجيل الخروج…");
-      protectedFetch("/api/Auth/sessions/others", "DELETE")
-        .then(function (result) {
-          if (result.response.ok && result.body && result.body.status) {
-            showBanner("تم تسجيل الخروج من كل الأجهزة الأخرى بنجاح.", "success");
-            return loadSessions();
-          }
-          var msg = (result.body && (result.body.message || result.body.error)) ||
-            "تعذّر تسجيل الخروج من الأجهزة الأخرى، حاول مرة أخرى.";
-          showBanner(msg, "error");
-        })
-        .catch(handleRequestError)
-        .then(function () {
-          busy = false;
-          setButtonLoading(logoutOthersBtn, false);
-          /* إعادة حساب حالة الزر بعد التحديث */
-          logoutOthersBtn.disabled = currentSessions.filter(function (s) {return !s.isCurrent;}).length === 0;
-        });
-    }
-
-    function onLogoutCurrent() {
-      if (busy) return;
-      if (!window.confirm("هل تريد تسجيل الخروج من هذا الجهاز؟")) return;
-
-      busy = true;
-      setButtonLoading(logoutCurrentBtn, true, "جارٍ تسجيل الخروج…");
-      rawFetch("/api/Auth/revokeToken", {method: "POST", withAuth: true})
-        .then(function () {
-          goToLogin("تم تسجيل الخروج من هذا الجهاز بنجاح.", "success");
-        })
-        .catch(function (err) {
-          if (isNetworkError(err)) {
-            goToLogin("تم تسجيل الخروج من هذا المتصفح، لكن تعذّر الوصول إلى الخادم لإلغاء الجلسة من عنده. " +
-              "قد تظل الجلسة ظاهرة حتى تنتهي صلاحيتها.", "error");
-          } else {
-            goToLogin("تم تسجيل الخروج من هذا الجهاز.", "success");
-          }
-        })
-        .then(function () {
-          busy = false;
-          setButtonLoading(logoutCurrentBtn, false);
-        });
-    }
-
-    function onRefreshList() {
-      if (busy) return;
-      busy = true;
-      hideBanner();
-      setButtonLoading(refreshListBtn, true, "جارٍ التحديث…");
-      loadSessions().then(function () {
-        busy = false;
-        setButtonLoading(refreshListBtn, false);
-      });
-    }
-
-    function onLoginSubmit(event) {
-      event.preventDefault();
-      if (busy) return;
-
-      var email = emailInput.value.trim();
-      var password = passwordInput.value;
-      if (!email || !password) {
-        showBanner("ادخل البريد الإلكتروني وكلمة المرور أولًا.", "error");
-        return;
+      } else if (result.response.status === 404) {
+        showBanner("هذه الجلسة غير موجودة أو انتهت بالفعل، تم تحديث القائمة.", "info");
+        return loadSessions();
+      } else {
+        var msg = (result.body && (result.body.message || result.body.error)) ||
+          "تعذّر تسجيل خروج الجهاز، حاول مرة أخرى.";
+        showBanner(msg, "error");
       }
+    })
+    .catch(handleRequestError)
+    .then(function () {
+      busy = false;
+      setButtonLoading(btn, false);
+    });
+}
 
-      saveApiBaseUrl();
-      hideBanner();
-      busy = true;
-      setButtonLoading(loginBtn, true, "جارٍ تسجيل الدخول…");
+function onLogoutOthers() {
+  if (busy) return;
+  if (!window.confirm("هل تريد تسجيل الخروج من كل الأجهزة الأخرى؟ ستبقى مسجلًا على هذا الجهاز فقط.")) return;
 
-      rawFetch("/api/Auth/login", {
-        method: "POST",
-        jsonBody: {email: email, password: password}
-      })
-        .then(function (response) {
-          return readJsonSafe(response).then(function (body) {
-            if (response.ok && body && body.isAuthenticated && body.jwtToken) {
-              setJwt(body.jwtToken);
-              passwordInput.value = "";
-              goToSessions();
-              showBanner("تم تسجيل الدخول بنجاح.", "success");
-              return loadSessions();
-            }
-            var msg = (body && body.message) || "بيانات الدخول غير صحيحة، تأكد من البريد الإلكتروني وكلمة المرور.";
-            showBanner(msg, "error");
-          });
-        })
-        .catch(handleRequestError)
-        .then(function () {
-          busy = false;
-          setButtonLoading(loginBtn, false);
-        });
-    }
-
-    /* ===== التهيئة ===== */
-    (function init() {
-      var savedBase = null;
-      try {savedBase = localStorage.getItem(LS_API_BASE_URL);} catch (e) { /* تجاهل */}
-      apiBaseUrlInput.value = savedBase || DEFAULT_API_BASE_URL;
-      getDeviceId(); /* توليد وحفظ معرّف الجهاز من أول فتح */
-
-      apiBaseUrlInput.addEventListener("change", saveApiBaseUrl);
-      apiBaseUrlInput.addEventListener("blur", saveApiBaseUrl);
-      loginForm.addEventListener("submit", onLoginSubmit);
-      refreshListBtn.addEventListener("click", onRefreshList);
-      logoutOthersBtn.addEventListener("click", onLogoutOthers);
-      logoutCurrentBtn.addEventListener("click", onLogoutCurrent);
-
-      if (jwt) {
-        goToSessions();
-        loadSessions();
+  busy = true;
+  setButtonLoading(logoutOthersBtn, true, "جارٍ تسجيل الخروج…");
+  protectedFetch("/api/Auth/sessions/others", "DELETE")
+    .then(function (result) {
+      if (result.response.ok && result.body && result.body.status) {
+        showBanner("تم تسجيل الخروج من كل الأجهزة الأخرى بنجاح.", "success");
+        return loadSessions();
       }
-    })();
-  </script>
+      var msg = (result.body && (result.body.message || result.body.error)) ||
+        "تعذّر تسجيل الخروج من الأجهزة الأخرى، حاول مرة أخرى.";
+      showBanner(msg, "error");
+    })
+    .catch(handleRequestError)
+    .then(function () {
+      busy = false;
+      setButtonLoading(logoutOthersBtn, false);
+      /* إعادة حساب حالة الزر بعد التحديث */
+      logoutOthersBtn.disabled = currentSessions.filter(function (s) { return !s.isCurrent; }).length === 0;
+    });
+}
+
+function onLogoutCurrent() {
+  if (busy) return;
+  if (!window.confirm("هل تريد تسجيل الخروج من هذا الجهاز؟")) return;
+
+  busy = true;
+  setButtonLoading(logoutCurrentBtn, true, "جارٍ تسجيل الخروج…");
+  rawFetch("/api/Auth/revokeToken", { method: "POST", withAuth: true })
+    .then(function () {
+      goToLogin("تم تسجيل الخروج من هذا الجهاز بنجاح.", "success");
+    })
+    .catch(function (err) {
+      if (isNetworkError(err)) {
+        goToLogin("تم تسجيل الخروج من هذا المتصفح، لكن تعذّر الوصول إلى الخادم لإلغاء الجلسة من عنده. " +
+          "قد تظل الجلسة ظاهرة حتى تنتهي صلاحيتها.", "error");
+      } else {
+        goToLogin("تم تسجيل الخروج من هذا الجهاز.", "success");
+      }
+    })
+    .then(function () {
+      busy = false;
+      setButtonLoading(logoutCurrentBtn, false);
+    });
+}
+
+function onRefreshList() {
+  if (busy) return;
+  busy = true;
+  hideBanner();
+  setButtonLoading(refreshListBtn, true, "جارٍ التحديث…");
+  loadSessions().then(function () {
+    busy = false;
+    setButtonLoading(refreshListBtn, false);
+  });
+}
+
+function onLoginSubmit(event) {
+  event.preventDefault();
+  if (busy) return;
+
+  var email = emailInput.value.trim();
+  var password = passwordInput.value;
+  if (!email || !password) {
+    showBanner("ادخل البريد الإلكتروني وكلمة المرور أولًا.", "error");
+    return;
+  }
+
+  saveApiBaseUrl();
+  hideBanner();
+  busy = true;
+  setButtonLoading(loginBtn, true, "جارٍ تسجيل الدخول…");
+
+  rawFetch("/api/Auth/login", {
+    method: "POST",
+    jsonBody: { email: email, password: password }
+  })
+    .then(function (response) {
+      return readJsonSafe(response).then(function (body) {
+        if (response.ok && body && body.isAuthenticated && body.jwtToken) {
+          setJwt(body.jwtToken);
+          passwordInput.value = "";
+          goToSessions();
+          showBanner("تم تسجيل الدخول بنجاح.", "success");
+          return loadSessions();
+        }
+        var msg = (body && body.message) || "بيانات الدخول غير صحيحة، تأكد من البريد الإلكتروني وكلمة المرور.";
+        showBanner(msg, "error");
+      });
+    })
+    .catch(handleRequestError)
+    .then(function () {
+      busy = false;
+      setButtonLoading(loginBtn, false);
+    });
+}
+
+/* ===== التهيئة ===== */
+(function init() {
+  try { localStorage.removeItem("atelierApiBaseUrl"); } catch (e) { /* تجاهل */ }
+  getDeviceId(); /* توليد وحفظ معرّف الجهاز من أول فتح */
+
+  gateForm.addEventListener("submit", onGateSubmit);
+  loginForm.addEventListener("submit", onLoginSubmit);
+  refreshListBtn.addEventListener("click", onRefreshList);
+  logoutOthersBtn.addEventListener("click", onLogoutOthers);
+  logoutCurrentBtn.addEventListener("click", onLogoutCurrent);
+
+  gateInput.focus();
+})();
+</script>
 </body>
-
 </html>
